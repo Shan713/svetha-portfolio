@@ -1,36 +1,84 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SVAN — Svetha's portfolio
 
-## Getting Started
+A camera-themed portfolio for knitwear designer Svetha.
 
-First, run the development server:
+- **Code:** https://github.com/Shan713/svetha-portfolio
+- **Live site:** https://svetha-portfolio.vercel.app
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+Built with Next.js 16, Tailwind CSS v4, GSAP and Motion.
+
+---
+
+## 1. Set up (once)
+
+Install **Node.js 22 LTS** (any version from 20.9 up works) and **Git**, then:
+
+```powershell
+git clone https://github.com/Shan713/svetha-portfolio.git
+cd svetha-portfolio
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 2. Run it locally
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```powershell
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Open http://localhost:3000. The page reloads automatically when you save a file.
 
-## Learn More
+## 3. Where to change things
 
-To learn more about Next.js, take a look at the following resources:
+| To change | Edit |
+|---|---|
+| Name, role, bio, education, experience, skills, software, the SVAN logo text, the Vision text, contact details | `src/content/site.ts` |
+| Project titles, descriptions, facts and boards; project cover photos (the `covers` list near the bottom) | `src/content/projects.ts` |
+| Images | `public/images/` (`frames/` = film-roll pictures, `projects/` = boards, `photos/`, `logo/`) |
+| Colours and fonts | `src/app/globals.css` (the `@theme` block at the top) |
+| Each section's layout | `src/components/` (`home`, `profile`, `projects`, `vision`, `contact`) |
+| A project's full page | `src/app/projects/[slug]/page.tsx` |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Adding a project cover photo
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The cover shows on the top film roll and fills the page when the project opens.
 
-## Deploy on Vercel
+1. Save the image as `public/images/covers/<project-name>.webp`. Use a landscape photo, 4:3 or wider.
+   Project names: `phase-one`, `found-and-crafted`, `blooming-bonbons`, `seom-story`,
+   `analogue-nostalgia`, `magical-play`, `the-art-of-becoming`.
+2. In `src/content/projects.ts`, add a line to `covers` with the image's real width and height:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+   ```ts
+   "phase-one": { src: "/images/covers/phase-one.webp", w: 1600, h: 1200 },
+   ```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Until a cover is added, a project uses its first film frame.
+
+## 4. Check nothing is broken
+
+```powershell
+npm run lint
+npm run build
+```
+
+Both should finish without errors.
+
+## 5. Save to GitHub
+
+```powershell
+git add -A
+git commit -m "Describe the change"
+git push
+```
+
+Pushing needs write access to the repo. Ask the owner to add you as a collaborator,
+or fork the repo and open a pull request.
+
+## Good to know
+
+- **Fonts:** headings use F1.8 by Sora Sagano (free, SIL Open Font License; files and licence in
+  `src/app/fonts/`). Body text uses Futura if the computer has it, otherwise Jost.
+- **Theme:** the colour named `ink` is the light paper background, and `pearl` is the black text and lines.
+  `carbon`, `snow` and `film` are for parts that stay dark, such as the film strips.
+- **Placeholder text:** the Polaroid caption "svetha, between fittings" in `site.ts` is still a placeholder.
+- **Live site:** it's deployed from the owner's Vercel account. A push only updates the live site
+  if the repo is connected in Vercel (project Settings → Git); otherwise the owner redeploys.
