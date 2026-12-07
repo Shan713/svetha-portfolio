@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { FitImage } from "@/components/FitImage";
 import { motion } from "motion/react";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { profile } from "@/content/site";
@@ -153,16 +153,9 @@ export function ProfileDialog({ open, onClose }: { open: boolean; onClose: () =>
                 initial={{ opacity: 0, scale: 1.04, filter: "brightness(2)" }}
                 animate={{ opacity: 1, scale: 1, filter: "brightness(1)" }}
                 transition={d(0)}
-                className="relative mx-auto aspect-[4/5] w-full max-w-[340px] overflow-hidden md:col-start-2 md:row-start-1 md:max-w-none md:self-center"
+                className="relative mx-auto aspect-[9/16] w-full max-w-[280px] overflow-hidden md:col-start-2 md:row-start-1 md:max-w-[320px] md:self-center"
               >
-                <Image
-                  src={profile.photo.src}
-                  alt="Svetha"
-                  fill
-                  sizes="(min-width: 768px) 34vw, 340px"
-                  quality={80}
-                  className="origin-[48%_40%] scale-[1.9] object-cover grayscale-[0.3] contrast-[1.05]"
-                />
+                <FitImage src={profile.photo.src} alt="Svetha" sizes="(min-width: 768px) 34vw, 340px" className="grayscale-[0.3] contrast-[1.05]" />
                 <span aria-hidden className="absolute inset-0 bg-[repeating-linear-gradient(0deg,rgb(0_0_0/0.15)_0_1px,transparent_1px_3px)]" />
                 {/* Detected face */}
                 <motion.div
@@ -171,13 +164,13 @@ export function ProfileDialog({ open, onClose }: { open: boolean; onClose: () =>
                   initial={{ opacity: 0, scale: 1.6 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ ...d(0.25), ease: "easeOut" }}
-                  className="absolute left-[32%] top-[31%] h-[32%] w-[31%] border-[1.5px] border-cobalt"
+                  className="absolute left-[44%] top-[55.5%] h-[8%] w-[14%] border-[1.5px] border-cobalt"
                 >
                   <span className="osd absolute -top-5 left-[-1.5px] bg-cobalt px-1 text-[10px] text-snow">svetha</span>
                 </motion.div>
                 <figcaption className="osd absolute inset-x-2 bottom-2 flex justify-between text-[10px] text-snow/80">
                   <span>ID: SV-0001</span>
-                  <span>FACE CARD: ACCEPTED</span>
+                  <span className="text-black">FACE CARD: ACCEPTED</span>
                 </figcaption>
               </motion.figure>
 

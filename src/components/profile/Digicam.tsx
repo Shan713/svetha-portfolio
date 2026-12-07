@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { FitImage } from "@/components/FitImage";
 import { AnimatePresence, motion } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { profileSlides } from "@/content/site";
@@ -145,17 +145,7 @@ export function Digicam({ onOpenProfile }: { onOpenProfile: () => void }) {
                   exit={{ opacity: 0 }}
                   transition={{ duration: reduced ? 0.01 : 0.28, ease: "easeOut" }}
                 >
-                  {/* Pillarbox blur, as a camera would show a portrait frame */}
-                  <Image src={slide.src} alt="" fill sizes="10vw" className="scale-110 object-cover opacity-40 blur-xl" aria-hidden />
-                  <Image
-                    src={slide.src}
-                    alt={slide.alt}
-                    fill
-                    sizes="(min-width: 640px) 420px, 80vw"
-                    quality={80}
-                    priority={index === 0}
-                    className="object-contain"
-                  />
+                  <FitImage src={slide.src} alt={slide.alt} sizes="(min-width: 640px) 420px, 80vw" priority={index === 0} />
                 </motion.div>
               </AnimatePresence>
 

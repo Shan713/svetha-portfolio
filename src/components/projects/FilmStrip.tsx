@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { FitImage } from "@/components/FitImage";
 import type { Project } from "@/content/projects";
 import { FrameLink } from "./FrameLink";
 
@@ -34,7 +34,7 @@ export function FilmStrip({
         {sets.map((set) => (
           <ul key={set} className="flex shrink-0" aria-hidden={set === 1 || undefined}>
             {projects.map((p, i) => {
-              const img = variant === "a" ? p.cover : p.frames.b;
+              const img = p.cover;
               const frameNo = `${(i + 1) * 2 - (variant === "a" ? 1 : 0)}${variant === "a" ? "" : "A"}`;
               return (
                 <li key={p.slug} className="film-cell film-base relative flex flex-col px-[7px]">
@@ -51,13 +51,12 @@ export function FilmStrip({
                     ariaLabel={`Roll ${p.roll}: ${p.title} — ${p.kicker}`}
                     className="group/frame relative block aspect-[4/3] h-[clamp(170px,27vh,290px)] overflow-hidden rounded-[2px] bg-carbon outline-offset-2 shadow-[0_0_0_1px_rgb(0_0_0/0.7)]"
                   >
-                    <Image
+                    <FitImage
                       src={img.src}
                       alt=""
-                      fill
                       sizes="(min-width: 768px) 390px, 230px"
                       quality={70}
-                      className="object-cover transition-[transform,filter] duration-700 ease-[var(--ease-develop)] group-hover/frame:scale-[1.04] group-focus-visible/frame:scale-[1.04] [filter:sepia(0.1)_contrast(1.04)_saturate(0.95)]"
+                      className="[filter:sepia(0.1)_contrast(1.04)_saturate(0.95)]"
                     />
                     {/* Emulsion: soft corner fall-off and a faint warm cast */}
                     <span aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_120%_at_50%_50%,transparent_60%,rgb(20_10_0/0.35))]" />

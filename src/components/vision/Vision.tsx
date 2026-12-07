@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { FitImage } from "@/components/FitImage";
 import { useRef } from "react";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
@@ -40,14 +40,12 @@ export function Vision() {
           {/* masking tape */}
           <span aria-hidden className="absolute -top-4 left-1/2 z-10 h-8 w-28 -translate-x-1/2 rotate-[4deg] bg-[#e9dfc9]/70 shadow-sm [clip-path:polygon(3%_0,97%_4%,100%_100%,0_94%)]" />
           <div className="bg-polaroid p-[5.5%] pb-[22%] shadow-[0_40px_60px_-30px_rgb(40_30_20/0.55),0_2px_6px_rgb(0_0_0/0.12),0_2px_0_rgb(255_255_255/0.6)_inset]">
-            <div className="relative aspect-square overflow-hidden bg-[#2a2420]">
-              <Image
+            <div className="relative aspect-[4/5] overflow-hidden bg-[#2a2420]">
+              <FitImage
                 src={vision.polaroid.src}
                 alt={vision.polaroid.alt}
-                fill
                 sizes="(min-width: 1024px) 420px, 86vw"
-                quality={80}
-                className="pol-img origin-[47%_50%] scale-[1.7] object-cover object-[50%_50%] [filter:sepia(0.12)_contrast(1.02)]"
+                className="pol-img [filter:sepia(0.12)_contrast(1.02)]"
               />
               {/* instant-film sheen + soft vignette */}
               <span aria-hidden className="absolute inset-0 bg-[radial-gradient(120%_100%_at_50%_40%,transparent_55%,rgb(40_20_10/0.45))]" />

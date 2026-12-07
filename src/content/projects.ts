@@ -258,7 +258,13 @@ const B: Record<string, { process: [number, string][]; finals: [number, string][
  * here; until then a project uses its first film frame as its cover.
  */
 const covers: Partial<Record<string, Img>> = {
-  // "phase-one": { src: "/images/covers/phase-one.webp", w: 1600, h: 1200 },
+  "phase-one": { src: "/images/covers/phase-one.webp", w: 1295, h: 387 },
+  "found-and-crafted": { src: "/images/covers/found-and-crafted.webp", w: 1200, h: 1600 },
+  "blooming-bonbons": { src: "/images/covers/blooming-bonbons.webp", w: 710, h: 468 },
+  "seom-story": { src: "/images/covers/seom-story.webp", w: 481, h: 409 },
+  "analogue-nostalgia": { src: "/images/covers/analogue-nostalgia.webp", w: 636, h: 477 },
+  "magical-play": { src: "/images/covers/magical-play.webp", w: 1531, h: 1080 },
+  "the-art-of-becoming": pages["the-art-of-becoming"][3],
 };
 
 const coverPhotos: Record<string, Img> = {

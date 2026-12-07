@@ -1,4 +1,4 @@
-import { pages, photos, type Img } from "./assets.generated";
+import { pages, type Img } from "./assets.generated";
 
 /**
  * Site-wide content.
@@ -18,15 +18,14 @@ export type Slide = Img & { alt: string; caption: string; credit?: string };
 
 /** Photographs shown on the Profile camera's LCD. */
 export const profileSlides: Slide[] = [
-  { ...photos["profile-1"], alt: "Svetha in a black shirt, arms folded, against a grey textured wall", caption: "SVETHA — PORTRAIT" },
-  { ...photos["profile-2"], alt: "Svetha taking a mirror selfie in a light denim shirt", caption: "SVETHA — SELF PORTRAIT" },
-  { src: "/images/frames/the-art-of-becoming-b.webp", w: 960, h: 1200, alt: "Editorial portrait from The Art of Becoming, shot by Svetha", caption: "THE ART OF BECOMING", credit: "Shot by Svetha" },
-  { src: "/images/frames/analogue-nostalgia-a.webp", w: 960, h: 1200, alt: "Model in a red track jacket by a tall window, from Analogue Nostalgia", caption: "ANALOGUE NOSTALGIA", credit: "Collection by Svetha" },
-  { src: "/images/frames/found-and-crafted-b.webp", w: 960, h: 1200, alt: "Two models in Pour Lui summer menswear in a park", caption: "FOUND & CRAFTED", credit: "Collection by Svetha & team" },
+  { src: "/images/photos/profile-cam-1.webp", w: 1200, h: 1600, alt: "Svetha in a black shirt, arms folded, against a grey textured wall", caption: "SVETHA — PORTRAIT" },
+  { src: "/images/photos/profile-cam-2.webp", w: 960, h: 1280, alt: "Svetha beside a grey wrap jacket on a dress form", caption: "SVETHA — IN THE STUDIO" },
+  { src: "/images/photos/profile-cam-3.webp", w: 1200, h: 1600, alt: "Svetha in a pink shirt on a balcony of an opera house", caption: "SVETHA — AT THE OPERA" },
+  { src: "/images/photos/profile-cam-4.webp", w: 1200, h: 1600, alt: "Svetha in a pink shirt against a black wall with a green stripe", caption: "SVETHA — PORTRAIT" },
 ];
 
 export const profile = {
-  photo: photos["profile-1"],
+  photo: { src: "/images/photos/about.webp", w: 900, h: 1600 } as Img,
   about:
     "I'm Svetha, a knitwear design student in my final year at NIFT. I work mainly with product development, trend research, flat knitting, and the Adobe suite, most of what I know, and I'm excited to actually put it to use. I'm someone who loves both software and making things by hand, and flat knitting is where that really comes together for me. I'm ambitious and like learning new things, but I also believe patience is what actually gets you the results you want.",
   experience: [
@@ -72,8 +71,8 @@ export const svanStory = [
 ];
 
 export const vision = {
-  polaroid: { ...photos["profile-1"], alt: "Polaroid portrait of Svetha" },
-  polaroidCaption: "svetha, between fittings",
+  polaroid: { src: "/images/photos/polaroid.webp", w: 900, h: 1600, alt: "Hand-knitted Fair Isle sweater vest in blue, navy and beige on a dress form" },
+  polaroidCaption: "My Thoughts",
   title: "Making Space for Everything",
   paragraphs: [
     "I believe in the coexistence of different ideas, elements, and influences. My approach is rooted in accommodating diversity and bringing seemingly unrelated things together to create something cohesive.",

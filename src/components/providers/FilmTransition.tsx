@@ -101,7 +101,7 @@ export function FilmTransition({ children }: { children: React.ReactNode }) {
       {children}
       <div ref={layer} aria-hidden className="invisible pointer-events-none fixed inset-0 z-[70] opacity-0">
         {/* eslint-disable-next-line @next/next/no-img-element -- a single transient clone of an already-loaded image */}
-        <img ref={img} alt="" className="absolute object-cover" />
+        <img ref={img} alt="" className="absolute object-contain" />
         <div
           ref={streak}
           className="absolute inset-x-0 top-1/2 h-40 -translate-y-1/2 opacity-0"

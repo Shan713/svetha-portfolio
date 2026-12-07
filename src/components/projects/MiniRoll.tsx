@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { FitImage } from "@/components/FitImage";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { projects } from "@/content/projects";
@@ -59,12 +59,12 @@ export function MiniRoll({ current }: { current: string }) {
                 <li key={p.slug}>
                   <FrameLink
                     href={`/projects/${p.slug}`}
-                    src={p.frames.b.src}
+                    src={p.cover.src}
                     label={`ROLL ${p.roll} · ${p.title.toUpperCase()}`}
                     className="group/f relative block aspect-[4/3] w-[120px] overflow-hidden rounded-[2px] sm:w-[136px]"
                     ariaLabel={`Roll ${p.roll}: ${p.title}`}
                   >
-                    <Image src={p.frames.b.src} alt="" fill sizes="136px" quality={70} className="object-cover transition-transform group-hover/f:scale-105" />
+                    <FitImage src={p.cover.src} alt="" sizes="136px" quality={70} />
                     <span className="osd absolute inset-x-0 bottom-0 bg-black/70 px-1.5 py-1 text-[8px] leading-tight text-snow">
                       {p.roll} · {p.title}
                     </span>

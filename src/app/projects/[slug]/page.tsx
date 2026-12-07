@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import Image from "next/image";
+import { FitImage } from "@/components/FitImage";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -47,7 +47,8 @@ async function ProjectContent({ params }: { params: Promise<{ slug: string }> })
       <section aria-labelledby="project-title" className="relative h-[100svh] min-h-[560px] overflow-clip bg-carbon">
         {/* The frame, opened up to fill the page */}
         <div data-hero-frame className="absolute" style={HERO_FRAME_CSS}>
-          <Image src={p.cover.src} alt={`${p.title} — cover`} fill priority sizes="100vw" quality={80} className="object-cover object-[50%_22%]" />
+          {/* Blurred fill behind the cover so the whole picture shows, whatever its shape */}
+          <FitImage src={p.cover.src} alt={`${p.title} — cover`} priority sizes="100vw" quality={85} />
           <span aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgb(0_0_0/0.45)_0%,transparent_22%,transparent_50%,rgb(0_0_0/0.7)_100%)]" />
           <Brackets className="m-[clamp(16px,3vw,40px)] mt-20 text-snow/70" size="26px" thickness={1.5} />
         </div>
@@ -104,7 +105,7 @@ async function ProjectContent({ params }: { params: Promise<{ slug: string }> })
           <Develop delay={150} className="relative mx-auto w-full max-w-sm">
             <div className="relative aspect-[4/5] rotate-[1.5deg] bg-polaroid p-3 pb-14 shadow-[0_30px_60px_-20px_black]">
               <div className="relative size-full overflow-hidden">
-                <Image src={p.frames.b.src} alt={`${p.title} — detail`} fill sizes="(min-width: 1024px) 360px, 80vw" quality={80} className="object-cover" />
+                <FitImage src={p.frames.b.src} alt={`${p.title} — detail`} sizes="(min-width: 1024px) 360px, 80vw" />
               </div>
               <p className="absolute inset-x-0 bottom-3 text-center font-hand text-2xl text-carbon/80">{p.title.split(":")[0].toLowerCase()}</p>
             </div>

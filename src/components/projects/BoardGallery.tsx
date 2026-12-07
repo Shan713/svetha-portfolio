@@ -35,7 +35,7 @@ export function BoardGallery({ boards, startFrame = 1, layout }: { boards: Board
                     height={b.h}
                     sizes={wide || layout === "boards" ? "(min-width: 1280px) 1200px, 100vw" : "(min-width: 768px) 50vw, 100vw"}
                     quality={80}
-                    className="h-auto w-full transition-transform duration-700 ease-[var(--ease-develop)] group-hover:scale-[1.01]"
+                    className="h-auto w-full"
                   />
                 </span>
                 <span className="osd mt-3 flex items-baseline gap-3 text-[11px] text-pearl/60">
@@ -104,18 +104,11 @@ function Loupe({ boards, index, onIndex }: { boards: Board[]; index: number | nu
               <button type="button" autoFocus className="border border-snow/30 px-3 py-2 hover:bg-snow hover:text-carbon" onClick={() => onIndex(null)}>✕ Close</button>
             </span>
           </div>
-          {/* On narrow screens wide boards keep their height and pan horizontally. */}
-          <div className="flex flex-1 items-center overflow-auto p-4">
-            <Image
-              key={b.src}
-              src={b.src}
-              alt={b.alt}
-              width={b.w}
-              height={b.h}
-              sizes="100vw"
-              quality={80}
-              className={`m-auto h-auto max-h-full w-auto max-w-none object-contain ${b.w > b.h ? "min-w-[180vw] md:min-w-0 md:max-w-full" : "max-w-full"}`}
-            />
+          {/* The whole board always fits the screen. */}
+          <div className="relative flex-1 p-4">
+            <div className="relative size-full">
+              <Image key={b.src} src={b.src} alt={b.alt} fill sizes="100vw" quality={80} className="object-contain" />
+            </div>
           </div>
         </div>
       )}
